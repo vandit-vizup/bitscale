@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitscale Directory Page — Wireframe v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#F8F8F6;color:#1a1a1a;font-size:13px}
+.page{max-width:1100px;margin:0 auto;padding:16px}
+
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;padding:10px 14px;background:#fff;border:1px solid #E5E5E0;border-radius:8px;align-items:center}
+.legend-label{font-size:11px;color:#888;margin-right:4px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#555}
+.l-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+.tag{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:2px 7px;border-radius:3px;letter-spacing:0.2px;flex-shrink:0}
+.tag-keep{background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0}
+.tag-add{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.tag-expand{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
+.tag-restructure{background:#FAF5FF;color:#7E22CE;border:1px solid #E9D5FF}
+.tag-move{background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3}
+
+.wf-nav{background:#fff;border:1px solid #E5E5E0;border-radius:8px;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin-bottom:12px}
+.wf-logo{display:flex;align-items:center;gap:6px}
+.wf-logo-dot{width:8px;height:8px;background:#1A56DB;border-radius:50%}
+.wf-logo-text{height:10px;width:60px;background:#D1D5DB;border-radius:2px}
+.wf-nav-links{display:flex;gap:12px}
+.wf-nav-link{height:8px;border-radius:2px;background:#E5E7EB}
+.wf-btn{height:26px;border-radius:5px;background:#E5E7EB;display:flex;align-items:center;padding:0 10px}
+.wf-btn.primary{background:#1A56DB20;border:1px dashed #1A56DB}
+
+.layout{display:grid;grid-template-columns:1fr 240px;gap:12px;align-items:start}
+.main{display:flex;flex-direction:column;gap:10px}
+
+.block{background:#fff;border-radius:8px;padding:14px 16px}
+.block.keep{border:1.5px solid #D1D5DB}
+.block.add{border:1.5px solid #93C5FD}
+.block.expand{border:1.5px solid #FCA5A5}
+.block.restructure{border:1.5px solid #C4B5FD}
+
+.block-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.block-title{font-size:12px;font-weight:600;color:#374151;display:flex;align-items:center;gap:6px}
+.block-note{font-size:10.5px;color:#6B7280;line-height:1.5;margin-bottom:8px}
+
+.skel{background:#F3F4F6;border-radius:3px}
+.skel-line{height:8px;margin-bottom:5px}
+.skel-line.s{width:35%}
+.skel-line.m{width:55%}
+.skel-line.l{width:75%}
+.skel-line.xl{width:90%}
+.skel-pill{height:22px;border-radius:11px;background:#F3F4F6;display:inline-block;margin:2px 3px 2px 0}
+.skel-box{background:#F3F4F6;border-radius:6px}
+.skel-circle{background:#F3F4F6;border-radius:50%}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:#E5E5E0;border-radius:6px;overflow:hidden;border:1px solid #E5E5E0}
+.g6-cell{background:#fff;padding:10px 6px;text-align:center}
+.g6-label{font-size:9px;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:3px}
+.g6-val{height:11px;background:#D1D5DB;border-radius:2px;width:60%;margin:0 auto}
+.g6-val.accent{background:#BFDBFE}
+
+.co-header-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.co-logo-box{width:44px;height:44px;border-radius:8px;background:#7E22CE;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
+.co-name-h1{height:14px;width:80px;background:#374151;border-radius:2px;margin-bottom:5px}
+.co-sub{height:8px;width:160px;background:#D1D5DB;border-radius:2px;margin-bottom:6px}
+.pills-row{display:flex;gap:4px;flex-wrap:wrap}
+.co-pill{height:20px;border-radius:10px;background:#F3F4F6;border:1px solid #E5E7EB;display:inline-block}
+
+.metric-cell{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;padding:10px 12px}
+.metric-lbl{height:7px;width:50%;background:#E5E7EB;border-radius:2px;margin-bottom:6px}
+.metric-val{height:13px;width:55%;background:#D1D5DB;border-radius:2px;margin-bottom:4px}
+.metric-sub{height:7px;width:70%;background:#F3F4F6;border-radius:2px}
+
+.table-row{display:grid;align-items:center;padding:7px 10px;border-bottom:1px solid #F3F4F6;font-size:11px}
+.table-row.header{background:#F9FAFB;border-radius:4px 4px 0 0;border-bottom:1px solid #E5E7EB}
+.table-row:last-child{border-bottom:none}
+.cell-ghost{height:8px;background:#F3F4F6;border-radius:2px}
+.cell-ghost.blue{background:#BFDBFE}
+.cell-blur{height:8px;background:#F3F4F6;border-radius:2px;filter:blur(2px)}
+
+.leader-card{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.leader-av{width:28px;height:28px;border-radius:50%;flex-shrink:0}
+.leader-name{height:8px;background:#D1D5DB;border-radius:2px;margin-bottom:4px;width:80px}
+.leader-title{height:7px;background:#E5E7EB;border-radius:2px;width:60px}
+.leader-link{height:6px;background:#BFDBFE;border-radius:2px;width:40px;margin-top:4px}
+
+.tech-cat{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:6px;padding:10px 12px}
+.tech-cat-lbl{height:7px;background:#E5E7EB;border-radius:2px;margin-bottom:7px;width:50%}
+.tech-tag-row{display:flex;gap:4px;flex-wrap:wrap}
+.tech-tag-mock{height:20px;border-radius:4px;background:#fff;border:1px solid #E5E7EB}
+
+.faq-row{border-bottom:1px solid #F3F4F6;padding:9px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.faq-row:last-child{border-bottom:none}
+.faq-q-bar{height:8px;background:#E5E7EB;border-radius:2px;flex:1}
+.faq-toggle{width:16px;height:16px;border-radius:50%;border:1px solid #E5E7EB;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.faq-answer{height:7px;background:#F3F4F6;border-radius:2px;margin-top:5px;margin-bottom:2px}
+
+.signal-box{background:#FFFBEB;border:1px solid #FDE68A;border-radius:6px;padding:8px 10px;font-size:10px;color:#92400E}
+.signal-icon-mock{width:12px;height:12px;background:#FCA5A5;border-radius:2px;display:inline-block;margin-right:5px;vertical-align:middle}
+
+.sell-chip{height:18px;border-radius:3px;background:#EFF6FF;border:1px solid #BFDBFE;margin-bottom:5px}
+
+.kw-tag{height:24px;border-radius:12px;background:#F3F4F6;border:1px solid #E5E7EB;display:inline-block;margin:3px 3px 0 0}
+
+.related-row{background:#fff;padding:10px 12px;border-bottom:1px solid #F3F4F6;display:flex;align-items:center;justify-content:space-between}
+.related-row:last-child{border-bottom:none;border-radius:0 0 6px 6px}
+.related-row:first-child{border-radius:6px 6px 0 0}
+
+.sidebar{display:flex;flex-direction:column;gap:10px;position:sticky;top:16px}
+.sb-block{background:#fff;border-radius:8px;padding:14px 16px}
+.sb-block.add{border:1.5px solid #93C5FD}
+.sb-block.keep{border:1.5px solid #D1D5DB}
+.sb-cta{background:#1A56DB;border-radius:8px;padding:16px}
+.sb-cta-t{height:12px;width:80%;background:rgba(255,255,255,0.7);border-radius:3px;margin-bottom:6px}
+.sb-cta-s{height:8px;width:90%;background:rgba(255,255,255,0.4);border-radius:3px;margin-bottom:14px}
+.sb-cta-s2{height:8px;width:70%;background:rgba(255,255,255,0.4);border-radius:3px;margin-bottom:16px}
+.sb-btn-w{height:30px;background:#fff;border-radius:5px;margin-bottom:7px;display:flex;align-items:center;justify-content:center}
+.sb-btn-w-t{height:8px;width:80px;background:#BFDBFE;border-radius:2px}
+.sb-btn-g{height:28px;border:1px solid rgba(255,255,255,0.3);border-radius:5px;margin-bottom:0}
+
+.sb-section-lbl{height:7px;width:50%;background:#E5E7EB;border-radius:2px;margin-bottom:10px}
+.sb-contact-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.sb-icon{width:12px;height:12px;background:#E5E7EB;border-radius:2px;flex-shrink:0;margin-top:2px}
+.sb-contact-val{height:8px;background:#D1D5DB;border-radius:2px;margin-bottom:3px;width:110px}
+.sb-contact-sub{height:6px;background:#F3F4F6;border-radius:2px;width:40px}
+
+.sb-ind-tag{height:22px;border-radius:4px;background:#EFF6FF;border:1px solid #BFDBFE;width:80%;margin-bottom:6px}
+.sb-loc{height:8px;background:#E5E7EB;border-radius:2px;width:70%}
+
+.fund-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #F3F4F6}
+.fund-row:last-child{border-bottom:none}
+.fund-lbl{height:7px;background:#E5E7EB;border-radius:2px;width:60px}
+.fund-val{height:9px;background:#D1D5DB;border-radius:2px;width:50px}
+
+.dept-donut{width:60px;height:60px;border-radius:50%;border:8px solid #E5E7EB;border-top-color:#1A56DB;border-right-color:#7C3AED;margin:0 auto 10px}
+.dept-leg-row{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.dept-dot{width:7px;height:7px;border-radius:1px;flex-shrink:0}
+.dept-lbl{height:7px;background:#E5E7EB;border-radius:2px;width:80px}
+
+.footer-cta{background:#1a1a1a;border-radius:8px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.footer-cta-l{flex:1}
+.footer-cta-t{height:14px;width:60%;background:rgba(255,255,255,0.7);border-radius:3px;margin-bottom:7px}
+.footer-cta-s{height:8px;width:80%;background:rgba(255,255,255,0.3);border-radius:3px}
+.footer-cta-btns{display:flex;gap:8px;flex-shrink:0}
+.footer-cta-btn{height:32px;width:90px;border-radius:5px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3)}
+.footer-cta-btn.white{background:#fff}
+
+.breadcrumb{display:flex;align-items:center;gap:5px;margin-bottom:10px}
+.bc-item{height:7px;border-radius:2px;background:#D1D5DB}
+.bc-sep{color:#D1D5DB;font-size:10px}
+
+.section-with-note{margin-bottom:10px}
+.note-row{display:flex;align-items:flex-start;gap:6px;margin-bottom:10px}
+.note-num{font-size:10px;color:#9CA3AF;width:16px;flex-shrink:0;padding-top:1px}
+
+.updated-bar{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:6px;padding:7px 10px;display:flex;align-items:center;gap:7px;font-size:10.5px;color:#15803D}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="legend">
+  <span class="legend-label">Section status:</span>
+  <div class="legend-item"><div class="l-dot" style="background:#BBF7D0;border:1.5px solid #15803D"></div><span class="tag tag-keep">keep</span></div>
+  <div class="legend-item"><div class="l-dot" style="background:#BFDBFE;border:1.5px solid #1D4ED8"></div><span class="tag tag-add">add</span></div>
+  <div class="legend-item"><div class="l-dot" style="background:#FED7AA;border:1.5px solid #C2410C"></div><span class="tag tag-expand">expand</span></div>
+  <div class="legend-item"><div class="l-dot" style="background:#E9D5FF;border:1.5px solid #7E22CE"></div><span class="tag tag-restructure">restructure</span></div>
+  <div class="legend-item"><div class="l-dot" style="background:#FECDD3;border:1.5px solid #BE123C"></div><span class="tag tag-move">move to bottom</span></div>
+</div>
+
+<div class="wf-nav">
+  <div class="wf-logo"><div class="wf-logo-dot"></div><div class="wf-logo-text"></div></div>
+  <div class="wf-nav-links">
+    <div class="wf-nav-link" style="width:52px"></div>
+    <div class="wf-nav-link" style="width:60px"></div>
+    <div class="wf-nav-link" style="width:44px"></div>
+    <div class="wf-nav-link" style="width:56px"></div>
+  </div>
+  <div style="display:flex;gap:7px">
+    <div class="wf-btn" style="width:52px"></div>
+    <div class="wf-btn primary" style="width:80px"></div>
+  </div>
+</div>
+
+<div class="breadcrumb">
+  <div class="bc-item" style="width:50px"></div><span class="bc-sep">/</span>
+  <div class="bc-item" style="width:60px"></div><span class="bc-sep">/</span>
+  <div class="bc-item" style="width:35px"></div><span class="bc-sep">/</span>
+  <div class="bc-item" style="width:40px;background:#374151"></div>
+</div>
+
+<div class="layout">
+<div class="main">
+
+<div class="note-row">
+  <span class="note-num">1</span>
+  <div style="flex:1">
+    <div class="block keep">
+      <div class="block-header">
+        <div class="block-title">Company header — title + meta + stats strip <span class="tag tag-restructure">restructure</span></div>
+      </div>
+      <div class="block-note">H1 title must follow pattern: "[Company] — Company Profile: Revenue, Headcount, Tech Stack, Contacts". Stats strip consolidates key numbers above the fold. Existing page has these split across sidebar + body — merge them here.</div>
+      <div class="co-header-top">
+        <div class="co-logo-box">Z</div>
+        <div style="flex:1">
+          <div class="co-name-h1"></div>
+          <div class="co-sub"></div>
+          <div class="pills-row">
+            <div class="co-pill" style="width:50px"></div>
+            <div class="co-pill" style="width:80px"></div>
+            <div class="co-pill" style="width:65px"></div>
+            <div class="co-pill" style="width:55px"></div>
+            <div style="height:20px;border-radius:4px;background:#F0FDF4;border:1px solid #BBF7D0;display:inline-block;width:90px;margin:2px 0 0 2px"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:7px;flex-shrink:0">
+          <div class="wf-btn" style="width:70px;border-radius:5px"></div>
+          <div class="wf-btn primary" style="width:90px;border-radius:5px"></div>
+        </div>
+      </div>
+      <div class="g6">
+        <div class="g6-cell"><div class="g6-label">Employees</div><div class="g6-val"></div></div>
+        <div class="g6-cell"><div class="g6-label">Revenue</div><div class="g6-val accent"></div></div>
+        <div class="g6-cell"><div class="g6-label">Total Funding</div><div class="g6-val"></div></div>
+        <div class="g6-cell"><div class="g6-label">Engineering</div><div class="g6-val"></div></div>
+        <div class="g6-cell"><div class="g6-label">Sales Team</div><div class="g6-val"></div></div>
+        <div class="g6-cell"><div class="g6-label">Alexa Rank</div><div class="g6-val"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">2</span>
+  <div style="flex:1">
+    <div class="block expand">
+      <div class="block-header">
+        <div class="block-title">Company overview <span class="tag tag-expand">expand</span></div>
+      </div>
+      <div class="block-note">Already exists and helps rank — keep it. Add 1–2 sentences with location + industry keywords. This is the primary crawlable text. Must be unique per company profile.</div>
+      <div class="skel skel-line xl"></div>
+      <div class="skel skel-line l"></div>
+      <div class="skel skel-line xl"></div>
+      <div class="skel skel-line m"></div>
+      <div style="margin-top:6px"></div>
+      <div class="skel skel-line l"></div>
+      <div class="skel skel-line xl"></div>
+      <div class="skel skel-line s"></div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">3</span>
+  <div style="flex:1">
+    <div class="block keep">
+      <div class="block-header">
+        <div class="block-title">Basic information + contact details <span class="tag tag-keep">keep</span></div>
+      </div>
+      <div class="block-note">Already present, already contributes. Just clean up the visual. Phone, website, LinkedIn, HQ address, industry, founded, languages.</div>
+      <div>
+        <div class="table-row" style="grid-template-columns:120px 1fr"><div class="cell-ghost s"></div><div class="cell-ghost m"></div></div>
+        <div class="table-row" style="grid-template-columns:120px 1fr"><div class="cell-ghost s"></div><div class="cell-ghost blue" style="width:100px"></div></div>
+        <div class="table-row" style="grid-template-columns:120px 1fr"><div class="cell-ghost s"></div><div class="cell-ghost blue" style="width:130px"></div></div>
+        <div class="table-row" style="grid-template-columns:120px 1fr"><div class="cell-ghost s"></div><div class="cell-ghost l"></div></div>
+        <div class="table-row" style="grid-template-columns:120px 1fr"><div class="cell-ghost s"></div><div class="cell-ghost m"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">4</span>
+  <div style="flex:1">
+    <div class="block restructure">
+      <div class="block-header">
+        <div class="block-title">Key metrics grid <span class="tag tag-restructure">restructure</span></div>
+      </div>
+      <div class="block-note">Existing page has metrics split between sidebar charts + body. Consolidate into one scannable grid. Google indexes these numbers for featured snippet answers like "how many employees does Zepto have".</div>
+      <div class="g4">
+        <div class="metric-cell"><div class="metric-lbl"></div><div class="metric-val"></div><div class="metric-sub"></div></div>
+        <div class="metric-cell"><div class="metric-lbl"></div><div class="metric-val" style="background:#BFDBFE"></div><div class="metric-sub"></div></div>
+        <div class="metric-cell"><div class="metric-lbl"></div><div class="metric-val"></div><div class="metric-sub"></div></div>
+        <div class="metric-cell"><div class="metric-lbl"></div><div class="metric-val"></div><div class="metric-sub"></div></div>
+      </div>
+      <div class="g4" style="margin-top:7px">
+        <div class="metric-cell"><div class="metric-lbl"></div><div class="metric-val"></div><div class="metric-sub"></div></div>
+        <div class="metric-cell"><div class="metric-lbl"></div><div class="metric-val"></div><div class="metric-sub"></div></div>
+        <div class="metric-cell"><div class="metric-lbl"></div><div class="metric-val"></div><div class="metric-sub"></div></div>
+        <div class="metric-cell"><div class="metric-lbl"></div><div class="metric-val"></div><div class="metric-sub"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">5</span>
+  <div style="flex:1">
+    <div class="block add">
+      <div class="block-header">
+        <div class="block-title">Leadership & key contacts <span class="tag tag-add">add</span></div>
+      </div>
+      <div class="block-note">Not in existing page. ZoomInfo ranks for "Who is CEO of Zepto", "Zepto CFO" etc. because of this section. Show 5–6 cards. Gate contact details (phone/email) behind signup.</div>
+      <div class="g3">
+        <div class="leader-card"><div class="leader-av" style="background:#EDE9FE"></div><div><div class="leader-name"></div><div class="leader-title"></div><div class="leader-link"></div></div></div>
+        <div class="leader-card"><div class="leader-av" style="background:#FEF3C7"></div><div><div class="leader-name"></div><div class="leader-title"></div><div class="leader-link"></div></div></div>
+        <div class="leader-card"><div class="leader-av" style="background:#D1FAE5"></div><div><div class="leader-name"></div><div class="leader-title"></div><div class="leader-link"></div></div></div>
+        <div class="leader-card"><div class="leader-av" style="background:#FEE2E2"></div><div><div class="leader-name"></div><div class="leader-title"></div><div class="leader-link"></div></div></div>
+        <div class="leader-card"><div class="leader-av" style="background:#E0F2FE"></div><div><div class="leader-name"></div><div class="leader-title"></div><div class="leader-link"></div></div></div>
+        <div class="leader-card" style="justify-content:center;background:#EFF6FF;border-color:#BFDBFE;flex-direction:column;gap:5px;text-align:center">
+          <div style="height:8px;background:#BFDBFE;border-radius:2px;width:80px;margin:0 auto"></div>
+          <div style="height:20px;background:#1A56DB20;border:1px dashed #1A56DB;border-radius:4px;width:90px;margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">6</span>
+  <div style="flex:1">
+    <div class="block keep">
+      <div class="block-header">
+        <div class="block-title">Key focus areas & initiatives <span class="tag tag-keep">keep</span></div>
+      </div>
+      <div class="block-note">Already in existing page. Helps with long-tail keyword indexing. Keep as-is — list format renders as crawlable text nodes.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">
+        <div class="skel-pill" style="width:90px"></div>
+        <div class="skel-pill" style="width:75px"></div>
+        <div class="skel-pill" style="width:100px"></div>
+        <div class="skel-pill" style="width:65px"></div>
+        <div class="skel-pill" style="width:80px"></div>
+        <div class="skel-pill" style="width:95px"></div>
+        <div class="skel-pill" style="width:70px"></div>
+        <div class="skel-pill" style="width:85px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">7</span>
+  <div style="flex:1">
+    <div class="block restructure">
+      <div class="block-header">
+        <div class="block-title">Technology stack <span class="tag tag-restructure">restructure</span></div>
+      </div>
+      <div class="block-note">Already exists — ranks for "[Company] tech stack" queries. Keep but group by category (Analytics, Cloud, Email, DB, etc.) instead of a flat list. Much more crawlable and readable.</div>
+      <div class="g3">
+        <div class="tech-cat"><div class="tech-cat-lbl"></div><div class="tech-tag-row"><div class="tech-tag-mock" style="width:80px"></div><div class="tech-tag-mock" style="width:55px"></div></div></div>
+        <div class="tech-cat"><div class="tech-cat-lbl"></div><div class="tech-tag-row"><div class="tech-tag-mock" style="width:70px"></div><div class="tech-tag-mock" style="width:80px"></div><div class="tech-tag-mock" style="width:55px"></div></div></div>
+        <div class="tech-cat"><div class="tech-cat-lbl"></div><div class="tech-tag-row"><div class="tech-tag-mock" style="width:45px"></div><div class="tech-tag-mock" style="width:90px"></div></div></div>
+        <div class="tech-cat"><div class="tech-cat-lbl"></div><div class="tech-tag-row"><div class="tech-tag-mock" style="width:60px"></div><div class="tech-tag-mock" style="width:50px"></div></div></div>
+        <div class="tech-cat"><div class="tech-cat-lbl"></div><div class="tech-tag-row"><div class="tech-tag-mock" style="width:70px"></div><div class="tech-tag-mock" style="width:50px"></div></div></div>
+        <div class="tech-cat"><div class="tech-cat-lbl"></div><div class="tech-tag-row"><div class="tech-tag-mock" style="width:40px"></div><div class="tech-tag-mock" style="width:70px"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">8</span>
+  <div style="flex:1">
+    <div class="block add">
+      <div class="block-header">
+        <div class="block-title">How to sell to [Company] <span class="tag tag-add">add</span> <span style="font-size:10px;padding:2px 6px;border-radius:3px;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-weight:600">Bitscale differentiator</span></div>
+      </div>
+      <div class="block-note">ZoomInfo doesn't have this. Unique B2B intent content: "how to sell to Zepto", "Zepto procurement", "Zepto vendor requirements". 3-column: Buyer Teams / What They Buy / Signals. Gate full detail behind signup.</div>
+      <div class="g3" style="margin-bottom:10px">
+        <div>
+          <div style="height:8px;background:#E5E7EB;border-radius:2px;margin-bottom:8px;width:70%"></div>
+          <div class="sell-chip" style="width:90px"></div>
+          <div class="skel-line m" style="margin:4px 0"></div>
+          <div class="sell-chip" style="width:105px"></div>
+          <div class="skel-line m" style="margin:4px 0"></div>
+          <div class="sell-chip" style="width:95px"></div>
+          <div class="skel-line m" style="margin:4px 0"></div>
+        </div>
+        <div>
+          <div style="height:8px;background:#E5E7EB;border-radius:2px;margin-bottom:8px;width:60%"></div>
+          <div class="skel-line l"></div>
+          <div class="skel-line xl"></div>
+          <div class="skel-line m"></div>
+          <div class="skel-line l"></div>
+          <div class="skel-line xl"></div>
+          <div class="skel-line m"></div>
+        </div>
+        <div>
+          <div style="height:8px;background:#E5E7EB;border-radius:2px;margin-bottom:8px;width:65%"></div>
+          <div class="signal-box" style="margin-bottom:5px"><span class="signal-icon-mock"></span>New job postings in eng or ops</div>
+          <div class="signal-box" style="margin-bottom:5px"><span class="signal-icon-mock"></span>Recent funding announcement</div>
+          <div class="signal-box"><span class="signal-icon-mock"></span>New city expansion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">9</span>
+  <div style="flex:1">
+    <div class="block add">
+      <div class="block-header">
+        <div class="block-title">Compare similar companies <span class="tag tag-add">add</span></div>
+      </div>
+      <div class="block-note">Internal linking to other profiles — builds crawl depth and domain authority across the whole directory. Captures "Zepto vs Blinkit" comparison queries. Blur 2–3 rows to gate behind signup.</div>
+      <div style="border:1px solid #E5E7EB;border-radius:6px;overflow:hidden">
+        <div class="table-row header" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div class="cell-ghost s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div class="cell-ghost blue" style="width:70px"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div class="cell-ghost blue" style="width:90px"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div class="cell-ghost blue" style="width:60px"></div><div class="cell-blur s"></div><div class="cell-blur s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div>
+        </div>
+        <div class="table-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div class="cell-ghost blue" style="width:75px"></div><div class="cell-blur s"></div><div class="cell-blur s"></div><div class="cell-ghost s"></div><div class="cell-ghost s"></div>
+        </div>
+        <div class="table-row" style="justify-content:center;padding:10px">
+          <div style="height:8px;background:#BFDBFE;border-radius:2px;width:120px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">10</span>
+  <div style="flex:1">
+    <div class="block add">
+      <div class="block-header">
+        <div class="block-title">FAQ — frequently asked about [Company] <span class="tag tag-add">add</span> <span style="font-size:10px;padding:2px 6px;border-radius:3px;background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA;font-weight:600">biggest SEO win</span></div>
+      </div>
+      <div class="block-note">ZoomInfo does this and captures featured snippets. Answers "How many employees does Zepto have?", "Who is CEO?", "What is revenue?" etc. Add FAQ JSON-LD schema markup in &lt;head&gt;. First item open by default so Google sees the answer.</div>
+      <div>
+        <div class="faq-row" style="background:#F0FDF4;border-radius:4px;padding:8px 10px;margin-bottom:2px">
+          <div class="faq-q-bar" style="background:#BBF7D0"></div>
+          <div class="faq-toggle" style="border-color:#BBF7D0"></div>
+        </div>
+        <div style="padding:4px 10px 8px;margin-bottom:4px">
+          <div class="faq-answer xl"></div>
+          <div class="faq-answer l"></div>
+        </div>
+        <div class="faq-row"><div class="faq-q-bar l"></div><div class="faq-toggle"></div></div>
+        <div class="faq-row"><div class="faq-q-bar m"></div><div class="faq-toggle"></div></div>
+        <div class="faq-row"><div class="faq-q-bar xl"></div><div class="faq-toggle"></div></div>
+        <div class="faq-row"><div class="faq-q-bar l"></div><div class="faq-toggle"></div></div>
+        <div class="faq-row"><div class="faq-q-bar m"></div><div class="faq-toggle"></div></div>
+        <div class="faq-row"><div class="faq-q-bar l"></div><div class="faq-toggle"></div></div>
+        <div class="faq-row"><div class="faq-q-bar xl"></div><div class="faq-toggle"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">11</span>
+  <div style="flex:1">
+    <div class="block keep">
+      <div class="block-header">
+        <div class="block-title">Keywords & focus areas <span class="tag tag-keep">keep</span> <span class="tag tag-move" style="margin-left:4px">move to bottom</span></div>
+      </div>
+      <div class="block-note">Already helps with long-tail keyword coverage. Keep the tag cloud — just move it lower on the page. Doesn't need to compete for above-the-fold real estate.</div>
+      <div>
+        <div class="kw-tag" style="width:80px"></div>
+        <div class="kw-tag" style="width:65px"></div>
+        <div class="kw-tag" style="width:95px"></div>
+        <div class="kw-tag" style="width:70px"></div>
+        <div class="kw-tag" style="width:85px"></div>
+        <div class="kw-tag" style="width:60px"></div>
+        <div class="kw-tag" style="width:100px"></div>
+        <div class="kw-tag" style="width:75px"></div>
+        <div class="kw-tag" style="width:70px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">12</span>
+  <div style="flex:1">
+    <div class="block keep">
+      <div class="block-header">
+        <div class="block-title">Related directory <span class="tag tag-keep">keep</span></div>
+      </div>
+      <div class="block-note">Already exists. Provides internal linking — helps Google crawl the full directory and distributes page authority across profiles. Keep all 3 existing related links, add 1 more.</div>
+      <div style="border:1px solid #E5E7EB;border-radius:6px;overflow:hidden">
+        <div class="related-row"><div><div class="skel-line m" style="margin-bottom:4px"></div><div class="skel-line s"></div></div><div class="cell-ghost" style="width:8px;height:8px"></div></div>
+        <div class="related-row"><div><div class="skel-line l" style="margin-bottom:4px"></div><div class="skel-line s"></div></div><div class="cell-ghost" style="width:8px;height:8px"></div></div>
+        <div class="related-row"><div><div class="skel-line m" style="margin-bottom:4px"></div><div class="skel-line s"></div></div><div class="cell-ghost" style="width:8px;height:8px"></div></div>
+        <div class="related-row"><div><div class="skel-line l" style="margin-bottom:4px"></div><div class="skel-line s"></div></div><div class="cell-ghost" style="width:8px;height:8px"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note-row">
+  <span class="note-num">13</span>
+  <div style="flex:1">
+    <div class="footer-cta">
+      <div class="footer-cta-l">
+        <div class="footer-cta-t"></div>
+        <div class="footer-cta-s"></div>
+      </div>
+      <div class="footer-cta-btns">
+        <div class="footer-cta-btn"></div>
+        <div class="footer-cta-btn white"></div>
+      </div>
+    </div>
+    <div style="font-size:10px;color:#9CA3AF;margin-top:5px;padding-left:2px">Pipeline CTA — "Turn this profile into a pipeline" · keeps existing Bitscale conversion goal</div>
+  </div>
+</div>
+
+</div>
+
+<div class="sidebar">
+
+  <div style="font-size:11px;font-weight:600;color:#6B7280;margin-bottom:4px;padding:0 2px">Sticky sidebar</div>
+
+  <div>
+    <div style="font-size:10px;color:#9CA3AF;margin-bottom:4px;display:flex;align-items:center;gap:4px"><span class="tag tag-keep">keep</span> Primary CTA</div>
+    <div class="sb-cta">
+      <div class="sb-cta-t"></div>
+      <div class="sb-cta-s"></div>
+      <div class="sb-cta-s2"></div>
+      <div class="sb-btn-w"><div class="sb-btn-w-t"></div></div>
+      <div class="sb-btn-g"></div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:#9CA3AF;margin-bottom:4px;display:flex;align-items:center;gap:4px"><span class="tag tag-add">add</span> Freshness signal</div>
+    <div class="updated-bar">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Last verified: March 2026
+    </div>
+    <div style="font-size:10px;color:#9CA3AF;margin-top:3px;padding:0 2px">TrueUp shows this — it's a freshness signal Google weights</div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:#9CA3AF;margin-bottom:4px;display:flex;align-items:center;gap:4px"><span class="tag tag-keep">keep</span> Contact panel</div>
+    <div class="sb-block keep">
+      <div class="sb-section-lbl"></div>
+      <div class="sb-contact-row"><div class="sb-icon"></div><div><div class="sb-contact-val"></div><div class="sb-contact-sub"></div></div></div>
+      <div class="sb-contact-row"><div class="sb-icon"></div><div><div class="sb-contact-val"></div><div class="sb-contact-sub"></div></div></div>
+      <div class="sb-contact-row"><div class="sb-icon"></div><div><div class="sb-contact-val"></div><div class="sb-contact-sub"></div></div></div>
+      <div class="sb-contact-row"><div class="sb-icon"></div><div><div class="sb-contact-val" style="width:130px"></div><div class="sb-contact-sub"></div></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:#9CA3AF;margin-bottom:4px;display:flex;align-items:center;gap:4px"><span class="tag tag-keep">keep</span> Industry & market</div>
+    <div class="sb-block keep">
+      <div class="sb-section-lbl"></div>
+      <div class="sb-ind-tag"></div>
+      <div class="sb-loc"></div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:#9CA3AF;margin-bottom:4px;display:flex;align-items:center;gap:4px"><span class="tag tag-keep">keep</span> Funding info</div>
+    <div class="sb-block keep">
+      <div class="sb-section-lbl"></div>
+      <div class="fund-row"><div class="fund-lbl"></div><div class="fund-val"></div></div>
+      <div class="fund-row"><div class="fund-lbl"></div><div class="fund-val"></div></div>
+      <div class="fund-row"><div class="fund-lbl"></div><div class="fund-val" style="width:45px"></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:#9CA3AF;margin-bottom:4px;display:flex;align-items:center;gap:4px"><span class="tag tag-keep">keep</span> Dept breakdown</div>
+    <div class="sb-block keep">
+      <div class="sb-section-lbl"></div>
+      <div class="dept-donut"></div>
+      <div>
+        <div class="dept-leg-row"><div class="dept-dot" style="background:#1A56DB"></div><div class="dept-lbl"></div></div>
+        <div class="dept-leg-row"><div class="dept-dot" style="background:#7C3AED"></div><div class="dept-lbl" style="width:60px"></div></div>
+        <div class="dept-leg-row"><div class="dept-dot" style="background:#059669"></div><div class="dept-lbl" style="width:90px"></div></div>
+        <div class="dept-leg-row"><div class="dept-dot" style="background:#D97706"></div><div class="dept-lbl" style="width:50px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:#9CA3AF;margin-bottom:4px;display:flex;align-items:center;gap:4px"><span class="tag tag-keep">keep</span> Tech stack sidebar</div>
+    <div class="sb-block keep">
+      <div class="sb-section-lbl"></div>
+      <div class="fund-row"><div class="fund-lbl"></div><div class="fund-val" style="background:#F3F4F6;border-radius:4px"></div></div>
+      <div class="fund-row"><div class="fund-lbl"></div><div class="fund-val" style="background:#F3F4F6;border-radius:4px"></div></div>
+      <div class="fund-row"><div class="fund-lbl"></div><div class="fund-val" style="background:#BFDBFE;border-radius:4px;width:40px"></div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</div>
+</body>
+</html>
